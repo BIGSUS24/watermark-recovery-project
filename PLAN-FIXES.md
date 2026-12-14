@@ -228,3 +228,136 @@ fountain codes as future work.**
 - 40 limitations: **26 fixed**, 14 rejected with reasons (11 documented rather than coded).
 - 6 architectural: 0 taken, S1 offered as an explicit decision.
 - 1 defect found outside both documents (`flask` unpinned).
+
+---
+
+## Recommendations from the repository review
+
+These 68 proposals are separate from the fix counts above. The ranking prioritizes final-year evaluation, research publication and a live demonstration.
+
+### Top 10 priorities
+
+| Rank | Proposal | Difficulty | Impact |
+|---:|---|---|---|
+| 1 | #1 Complete Variant D integration | Hard | Very high |
+| 2 | #3 Hybrid C + D recovery | Hard | Very high |
+| 3 | #11 Downloadable forensic PDF report | Medium | Very high |
+| 4 | #2 JPEG-resistant watermarking | Hard | Very high |
+| 5 | #17 Interactive variant comparison | Medium | Very high |
+| 6 | #13 Freehand tampering simulator | Easy | High |
+| 7 | #7 Document recovery with OCR evaluation | Medium | Very high |
+| 8 | #30 and #24 Digital signatures and authenticity certificates | Medium | High |
+| 9 | #26 and #27 Login and individual libraries | Medium | High |
+| 10 | #37–48 Expanded experimental benchmarking | Medium | Very high |
+
+### Research focus — hybrid recovery
+
+The strongest research opportunity is to combine Variant C's reconstruction detail with Variant D's recovery coverage. The existing [three-image pilot](output/phase_e_comparison.csv) reports the following mean percentages of flagged blocks that could be reconstructed.
+
+| Nominal tampering | Variant C | Variant D |
+|---:|---:|---:|
+| 10% | 95.7% | 100% |
+| 20% | 85.7% | 100% |
+| 30% | 74.6% | 100% |
+| 40% | 64.7% | 100% |
+| 50% | 52.3% | 100% |
+| 60% | 41.4% | 100% |
+| 70% | 32.6% | 3.8% |
+
+Variant D uses coarser descriptors. Full coverage still involves loss of detail. Its sharp decline between 60% and 70% damage warrants finer testing in that interval. Expand the pilot to all 32 images and compare coverage and reconstruction quality at the same payload budget before choosing a default.
+
+### Advanced research features
+
+| # | Priority | Recommendation |
+|---:|---|---|
+| 1 | High | Complete the experimental fountain-coded recovery in `src/fountain.py` and expose Variant D in the web app. |
+| 2 | High | Add a separate semi-fragile mode that tolerates moderate JPEG compression. |
+| 3 | High | Design a hybrid recovery algorithm combining Variant C and Variant D. |
+| 4 | High | Investigate hierarchical localization to narrow tamper boundaries within 8×8 blocks. |
+| 5 | Medium | Select block sizes adaptively based on image texture and detail. |
+| 6 | Medium | Offer AI-assisted inpainting for unrecoverable regions and clearly label generated pixels. |
+| 7 | High | Develop document recovery that preserves text and signatures. Evaluate text readability with OCR. |
+| 8 | Medium | Allocate additional recovery redundancy to selected regions such as faces, signatures and amounts. |
+| 9 | Medium | Investigate synchronization after rotation and resizing. |
+| 10 | Medium | Explore reversible watermarking for exact original-image extraction from intact protected files without a database. |
+
+### Web application features
+
+| # | Priority | Recommendation |
+|---:|---|---|
+| 11 | High | Export a forensic verification report as a PDF. |
+| 12 | High | Add an interactive before-and-after comparison slider. |
+| 13 | High | Add freehand brushes and polygon selection to the tampering simulator. |
+| 14 | High | Protect and verify batches of images. |
+| 15 | High | Verify and recover multi-page PDFs page by page. |
+| 16 | Medium | Show recovery coverage on an interactive heatmap. |
+| 17 | High | Compare Variants A, B, C and D side by side using the same image and damage mask. |
+| 18 | Medium | Plot performance metrics as experiments run. |
+| 19 | Medium | Keep timestamped verification history. |
+| 20 | Medium | Support drag-and-drop folder processing. |
+| 21 | Medium | Visualize individual bits during watermark embedding. |
+| 22 | Low | Display image metadata and EXIF fields. |
+| 23 | Medium | Provide QR codes for verification record lookup. |
+| 24 | Medium | Generate printable authenticity certificates that explain what was verified. |
+| 25 | Medium | Allow downloads of tamper masks and recovery maps. |
+
+### Security and authentication
+
+The demo currently uses a shared library, a default secret key, optional key encryption and in-memory sessions. Prioritize these areas before public deployment.
+
+| # | Priority | Recommendation |
+|---:|---|---|
+| 26 | High | Add user registration and login. |
+| 27 | High | Isolate each user's protected image library. |
+| 28 | High | Generate unique secret keys and random image IDs automatically outside reproducible research runs. |
+| 29 | High | Require encrypted key storage in production. |
+| 30 | High | Digitally sign verification reports. |
+| 31 | High | Maintain tamper-evident activity and verification logs. |
+| 32 | Medium | Define separate administrator and verifier permissions. |
+| 33 | High | Expire idle sessions and release their in-memory data. |
+| 34 | Medium | Add API rate limiting. |
+| 35 | Medium | Support encrypted database backups and imports. |
+| 36 | High | Create a portable package for offline verification. |
+
+### Research and experimental improvements
+
+| # | Priority | Recommendation |
+|---:|---|---|
+| 37 | High | Test Variant D across all 32 existing images. |
+| 38 | High | Expand the dataset to 100–500 images. |
+| 39 | High | Include certificates, identity documents, invoices and scans in testing. |
+| 40 | Medium | Compare recovery across image resolutions. |
+| 41 | High | Measure CPU usage, memory consumption and processing time. |
+| 42 | High | Test JPEG compression, blur, rotation and resizing. |
+| 43 | High | Report confidence intervals and test statistical significance. |
+| 44 | High | Implement published competing methods for direct comparisons under identical conditions. |
+| 45 | High | Measure OCR accuracy on recovered documents. |
+| 46 | Medium | Test disconnected tampered regions and handwritten scribbles. |
+| 47 | Medium | Investigate both sanity-check warnings covering coincidentally unchanged pixels and missed blocks with preserved most significant bits. |
+| 48 | Medium | Build an interactive dashboard for exploring `output/runs.csv`. |
+
+### Software engineering improvements
+
+49. Package the application for Docker deployment.
+50. Automate tests with GitHub Actions.
+51. Document the API with OpenAPI or Swagger.
+52. Add automated browser and user interface tests.
+53. Manage database schema changes with migrations.
+54. Process large images and PDFs in the background.
+55. Add a task queue with progress percentages based on completed work.
+56. Introduce structured application logging.
+57. Provide a command-line interface for protection and verification.
+58. Automatically check consistency across experimental results, papers, reports and presentations.
+59. Lock dependency versions for reproducibility.
+60. Test concurrent users and session isolation.
+
+### Future application extensions
+
+61. Build an Android app for image protection and verification.
+62. Embed watermarks immediately after camera capture.
+63. Extend watermarking and tamper localization to individual video frames.
+64. Investigate medical image protection with DICOM support.
+65. Create an academic certificate verification portal.
+66. Develop a digital evidence management system.
+67. Provide a REST API for enterprise integrations.
+68. Build a browser extension for verifying protected images.
